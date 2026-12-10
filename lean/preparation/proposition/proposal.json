@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Regard \\(G\\) as a semigroup whose only operation is multiplication.",
+      "id": "group-signature",
+      "lean_fragment": "∃ (G : Type) (group : Group G),\n    letI := group",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(G\\) be a group. A binary relation \\(R\\subseteq G\\times G\\) is a diagonal subsemigroup if it is reflexive and compatible with multiplication, meaning that",
+      "id": "diagonal-reflexivity",
+      "lean_fragment": "∀ R : G → G → Prop,\n      (∀ x : G, R x x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\forall x,y,u,v\\in G,\\quad\n\\bigl(R(x,y)\\land R(u,v)\\bigr)\\implies R(xu,yv).\n$$",
+      "id": "multiplication-compatibility",
+      "lean_fragment": "(∀ ⦃x y u v : G⦄, R x y → R u v → R (x * u) (y * v)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The group \\(G\\) is DSC if every diagonal subsemigroup is a semigroup congruence, that is, an equivalence relation compatible with multiplication.",
+      "id": "dsc-congruence",
+      "lean_fragment": "(∀ R : G → G → Prop,\n      (∀ x : G, R x x) →\n      (∀ ⦃x y u v : G⦄, R x y → R u v → R (x * u) (y * v)) →\n      Equivalence R)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a DSC group \\(G\\) containing an element \\(g\\in G\\) with \\(g^n\\ne 1_G\\) for every positive integer \\(n\\)?",
+      "id": "infinite-order-witness",
+      "lean_fragment": "∃ g : G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2546e73c807bdeee3a6f335c30667cd4b0167196",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target quantifies over a group structure, expresses DSC with reflexive multiplicatively compatible relations and requires a single group element whose positive powers differ from the identity. The cited TrureTuring declaration gives the infinite dihedral group and its unit rotation as witnesses.",
+      "credit": "Callum Barber and Nik Ruškuc record the open question in arXiv:2602.17286v2, §1, p. 2. The affirmative Lean solution is credited to the cited TrureTuring declaration at its fixed revision.",
+      "motivation": "Barber and Ruškuc note that every periodic group is DSC and give the additive group of integers as an example where having an infinite-order element does not ensure DSC. They ask whether the DSC condition can coexist with an infinite-order element in some group.",
+      "statement": "Let \\(G\\) be a group. A binary relation \\(R\\subseteq G\\times G\\) is a diagonal subsemigroup if it is reflexive and compatible with multiplication, meaning that\n$$\n\\forall x,y,u,v\\in G,\\quad\n\\bigl(R(x,y)\\land R(u,v)\\bigr)\\implies R(xu,yv).\n$$\nThe group \\(G\\) is DSC if every diagonal subsemigroup is a semigroup congruence, that is, an equivalence relation compatible with multiplication.\n\nDoes there exist a DSC group \\(G\\) containing an element \\(g\\in G\\) with \\(g^n\\ne 1_G\\) for every positive integer \\(n\\)?",
+      "title": "Existence of a DSC group with an infinite-order element (Barber–Ruškuc)"
+    },
+    "zh": {
+      "contribution": "Lean 目标量化一个群及其群结构，以自反且乘法相容的关系表述 DSC，并要求同一个群中的一个元素的每个正整数次幂都异于单位元。所引 TrureTuring 声明给出无限二面体群及其单位步长旋转作为见证。",
+      "credit": "Callum Barber 与 Nik Ruškuc 在 arXiv:2602.17286v2 第 1 节第 2 页记载此开放问题。肯定方向的 Lean 解答归于所引固定提交中的 TrureTuring 声明。",
+      "motivation": "Barber 与 Ruškuc 指出周期群都是 DSC 群，并以整数加法群说明含无限阶元素的群未必满足 DSC。原文询问是否存在同时满足 DSC 且含无限阶元素的群。",
+      "statement": "设 \\(G\\) 为群。若二元关系 \\(R\\subseteq G\\times G\\) 自反且与乘法相容，就称 \\(R\\) 为对角子半群。与乘法相容是指\n$$\n\\forall x,y,u,v\\in G,\\quad\n\\bigl(R(x,y)\\land R(u,v)\\bigr)\\implies R(xu,yv).\n$$\n若 \\(G\\) 的每个对角子半群都是半群同余，即与乘法相容的等价关系，则称 \\(G\\) 为 DSC 群。\n\n是否存在一个 DSC 群 \\(G\\)，其中有元素 \\(g\\in G\\)，使得对每个正整数 \\(n\\) 都有 \\(g^n\\ne 1_G\\)？",
+      "title": "含无限阶元素的 DSC 群的存在性（Barber–Ruškuc）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-053412-82C0-barber-ruskuc-2026-dsc-infinite-order",
+  "review_scope": {
+    "boundary_cases": "Multiplication compatibility handles repeated elements and pairs containing the identity. Zero is excluded from the order test because the zeroth power is the identity. The trivial group cannot supply the order witness.",
+    "correspondence": {
+      "conclusion": "There is one group whose diagonal subsemigroups are all congruences and one element of that group whose positive powers all differ from the identity.",
+      "correspondence": "Lean binds the group and installs its group structure, then requires the universal implication to Equivalence R and an existential g satisfying the inequality for each positive natural exponent.",
+      "definitions": "In §1, p. 1, a diagonal subsemigroup is a reflexive compatible relation, and a semigroup congruence is a compatible equivalence relation.",
+      "hypotheses": "The carrier is a group regarded in the multiplication-only semigroup signature. Reflexivity and coordinatewise multiplication compatibility are the hypotheses on each relation.",
+      "reviewer": "site-review-CIJvbMV9vPkqDMIKkNF9Slo86CGrOZJ_xVITTNfi3K4",
+      "scope": "The target is the positive existence proposition in the p. 2 question. The fixed upstream theorem gives a small witness of type Type. The finite coefficient questions concern a separate invariant.",
+      "source_statement": "Barber and Ruškuc ask in §1, p. 2 whether there exists a DSC group containing an element of infinite order."
+    },
+    "dependencies": "The target imports Mathlib and uses Group, Equivalence, multiplication, the identity and natural powers. The existing Solution imports the fixed TrureTuring dihedral module and cites the existence theorem directly.",
+    "domains": "The witnesses are a carrier G : Type with a group structure and one element g : G. R is any proposition-valued binary relation on G and n ranges over natural numbers with 0 < n.",
+    "nonvacuity": "Equality and the universal relation satisfy the relation premises. The fixed upstream declaration supplies the infinite dihedral group and the unit rotation to meet both conjuncts.",
+    "preparer": "site-publication-2546e73c807bdeee3a6f335c30667cd4b0167196",
+    "reviewer": "site-review-CIJvbMV9vPkqDMIKkNF9Slo86CGrOZJ_xVITTNfi3K4",
+    "source_sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50",
+    "target_digest": "7952ed8b6dde43df386872c43f30c6c40359535d3b351024f5d72bacd51c597c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Callum Barber",
+      "Nik Ruškuc"
+    ],
+    "locator": "§1 (Introduction), printed p. 2 and PDF p. 2, opening paragraph, the sentence beginning “It is currently unknown whether there exists a DSC group”.",
+    "path": "README.md",
+    "prior_credit": "Barber and Ruškuc record the question as open in arXiv:2602.17286v2. The cited TrureTuring declaration answers it affirmatively using the infinite dihedral group.",
+    "revision": "2546e73c807bdeee3a6f335c30667cd4b0167196",
+    "sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50"
+  },
+  "source_digest": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50",
+  "sources": {
+    "README.md": {
+      "sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (G : Type) (group : Group G),\n    letI := group\n    (∀ R : G → G → Prop,\n      (∀ x : G, R x x) →\n      (∀ ⦃x y u v : G⦄, R x y → R u v → R (x * u) (y * v)) →\n      Equivalence R) ∧\n    ∃ g : G, ∀ n : ℕ, 0 < n → g ^ n ≠ 1\n",
+    "state": "preparing",
+    "target_digest": "7952ed8b6dde43df386872c43f30c6c40359535d3b351024f5d72bacd51c597c"
+  },
+  "target_id": "proposition"
+}
