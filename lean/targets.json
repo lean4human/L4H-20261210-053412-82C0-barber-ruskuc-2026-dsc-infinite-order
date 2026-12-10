@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-053412-82C0-barber-ruskuc-2026-dsc-infinite-order",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(G\\) be a group. A binary relation \\(R\\subseteq G\\times G\\) is a diagonal subsemigroup if it is reflexive and compatible with multiplication, meaning that\n$$\n\\forall x,y,u,v\\in G,\\quad\n\\bigl(R(x,y)\\land R(u,v)\\bigr)\\implies R(xu,yv).\n$$\nThe group \\(G\\) is DSC if every diagonal subsemigroup is a semigroup congruence, that is, an equivalence relation compatible with multiplication.\n\nDoes there exist a DSC group \\(G\\) containing an element \\(g\\in G\\) with \\(g^n\\ne 1_G\\) for every positive integer \\(n\\)?",
+          "title": "Existence of a DSC group with an infinite-order element (Barber–Ruškuc)",
+          "value": "An affirmative answer extends the class of known DSC groups beyond the periodic examples discussed in the introduction."
+        },
+        "zh": {
+          "statement": "设 \\(G\\) 为群。若二元关系 \\(R\\subseteq G\\times G\\) 自反且与乘法相容，就称 \\(R\\) 为对角子半群。与乘法相容是指\n$$\n\\forall x,y,u,v\\in G,\\quad\n\\bigl(R(x,y)\\land R(u,v)\\bigr)\\implies R(xu,yv).\n$$\n若 \\(G\\) 的每个对角子半群都是半群同余，即与乘法相容的等价关系，则称 \\(G\\) 为 DSC 群。\n\n是否存在一个 DSC 群 \\(G\\)，其中有元素 \\(g\\in G\\)，使得对每个正整数 \\(n\\) 都有 \\(g^n\\ne 1_G\\)？",
+          "title": "含无限阶元素的 DSC 群的存在性（Barber–Ruškuc）",
+          "value": "肯定的答案会将引言中已知的周期 DSC 群例子扩展到含有无限阶元素的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Callum Barber",
+          "Nik Ruškuc"
+        ],
+        "locator": "§1 (Introduction), printed p. 2 and PDF p. 2, opening paragraph, the sentence beginning “It is currently unknown whether there exists a DSC group”.",
+        "path": "README.md",
+        "prior_credit": "Barber and Ruškuc record the question as open in arXiv:2602.17286v2. The cited TrureTuring declaration answers it affirmatively using the infinite dihedral group.",
+        "revision": "2546e73c807bdeee3a6f335c30667cd4b0167196",
+        "sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50"
+      },
+      "state": "preparing",
+      "target_digest": "7952ed8b6dde43df386872c43f30c6c40359535d3b351024f5d72bacd51c597c"
+    }
+  }
 }
