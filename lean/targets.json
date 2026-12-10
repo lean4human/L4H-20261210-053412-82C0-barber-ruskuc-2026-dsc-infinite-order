@@ -24,6 +24,30 @@
           "value": "肯定的答案会将引言中已知的周期 DSC 群例子扩展到含有无限阶元素的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Multiplication compatibility handles repeated elements and pairs containing the identity. Zero is excluded from the order test because the zeroth power is the identity. The trivial group cannot supply the order witness.",
+        "correspondence": {
+          "conclusion": "There is one group whose diagonal subsemigroups are all congruences and one element of that group whose positive powers all differ from the identity.",
+          "correspondence": "Lean binds the group and installs its group structure, then requires the universal implication to Equivalence R and an existential g satisfying the inequality for each positive natural exponent.",
+          "definitions": "In §1, p. 1, a diagonal subsemigroup is a reflexive compatible relation, and a semigroup congruence is a compatible equivalence relation.",
+          "hypotheses": "The carrier is a group regarded in the multiplication-only semigroup signature. Reflexivity and coordinatewise multiplication compatibility are the hypotheses on each relation.",
+          "reviewer": "site-review-CIJvbMV9vPkqDMIKkNF9Slo86CGrOZJ_xVITTNfi3K4",
+          "scope": "The target is the positive existence proposition in the p. 2 question. The fixed upstream theorem gives a small witness of type Type. The finite coefficient questions concern a separate invariant.",
+          "source_statement": "Barber and Ruškuc ask in §1, p. 2 whether there exists a DSC group containing an element of infinite order."
+        },
+        "dependencies": "The target imports Mathlib and uses Group, Equivalence, multiplication, the identity and natural powers. The existing Solution imports the fixed TrureTuring dihedral module and cites the existence theorem directly.",
+        "domains": "The witnesses are a carrier G : Type with a group structure and one element g : G. R is any proposition-valued binary relation on G and n ranges over natural numbers with 0 < n.",
+        "evidence": {
+          "audit_sha256": "c69c516285cacb0f83aab2732177e5a9ee80b483a1e8eec5f32dda232b2b4ddf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "99c4e31396a6e05fb269f52f7d93d8763d37ddf302130e8261875bb2d51144c6"
+        },
+        "nonvacuity": "Equality and the universal relation satisfy the relation premises. The fixed upstream declaration supplies the infinite dihedral group and the unit rotation to meet both conjuncts.",
+        "preparer": "site-publication-2546e73c807bdeee3a6f335c30667cd4b0167196",
+        "reviewer": "site-review-CIJvbMV9vPkqDMIKkNF9Slo86CGrOZJ_xVITTNfi3K4",
+        "source_sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50",
+        "target_digest": "7952ed8b6dde43df386872c43f30c6c40359535d3b351024f5d72bacd51c597c"
+      },
       "source": {
         "authors": [
           "Callum Barber",
@@ -35,7 +59,7 @@
         "revision": "2546e73c807bdeee3a6f335c30667cd4b0167196",
         "sha256": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7952ed8b6dde43df386872c43f30c6c40359535d3b351024f5d72bacd51c597c"
     }
   }
