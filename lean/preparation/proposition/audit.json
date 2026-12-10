@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The paper permits infinite groups. The target imposes no finiteness, commutativity, or additional algebraic hypotheses on its witness.",
+      "clause": "group-signature",
+      "conclusion": "The same locally installed group structure is used for the DSC conjunct and for the infinite-order witness conjunct.",
+      "definitions": "The bound group structure provides multiplication, powers and the identity. The relation test uses multiplication as its operation.",
+      "dependencies": "The target uses Mathlib group notation and the local Group G instance. The cited upstream theorem uses the same existential binders.",
+      "hypotheses": "Group G gives the group laws on the chosen carrier. The paper considers the underlying semigroup in signature (·).",
+      "nonvacuity": "The fixed theorem exhibits DihedralGroup 0, a small carrier with its Mathlib group structure and the required witnesses.",
+      "quantifiers": "The outer existential chooses one carrier G and a group structure on that carrier for both subsequent requirements.",
+      "scope_and_credit": "This specializes the paper’s semigroup notion to the groups in its §1 existence question. Barber and Ruškuc are the source of that question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Reflexivity applies to the identity as well as all other elements. No condition on pairs of distinct elements follows from reflexivity alone.",
+      "clause": "diagonal-reflexivity",
+      "conclusion": "The reflexivity premise is an input to the DSC implication and supplies the reflexive component of the resulting equivalence.",
+      "definitions": "A relation on G is represented by G → G → Prop. Reflexivity amounts to containing every diagonal pair in the direct square.",
+      "dependencies": "The definition uses a proposition-valued relation and universal quantification. It matches the reflexivity premise in IsDSC at upstream lines 24–27.",
+      "hypotheses": "The premises on R are reflexivity and closure under coordinatewise multiplication. They apply to the very same relation.",
+      "nonvacuity": "Equality on G is reflexive and compatible with multiplication, so the class of relations in the premise contains at least equality.",
+      "quantifiers": "Every binary relation R on the selected carrier is considered. The reflexivity premise requires R x x at every element x.",
+      "scope_and_credit": "The reflexive-relation characterization comes from the opening paragraph of §1 in Barber and Ruškuc’s paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The four variables can repeat and may equal the identity. Both coordinates keep their order even in a noncommutative group.",
+      "clause": "multiplication-compatibility",
+      "conclusion": "The closure consequence is R (x * u) (y * v), the same coordinatewise product relation as the paper’s multiplication compatibility.",
+      "definitions": "The product in G × G sends the ordered pairs (x,y) and (u,v) to (xu,yv). The target writes these products in this order.",
+      "dependencies": "The group multiplication instance supplies both products. Upstream IsDSC has the same compatibility premise with the same implicit element binders.",
+      "hypotheses": "Closure is required whenever both R x y and R u v hold. This expresses the conjunction in the displayed formula by two successive premises.",
+      "nonvacuity": "Equality satisfies the closure implication because equal respective factors give equal products. The premises can hold simultaneously.",
+      "quantifiers": "The same relation R is tested on every quadruple x, y, u, v from the chosen group carrier G.",
+      "scope_and_credit": "This is the compatibility condition for the paper’s multiplication-only signature. The target assumes no compatibility with inversion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Relations need not be equality or universal. The implication covers all reflexive compatible relations, including those two examples.",
+      "clause": "dsc-congruence",
+      "conclusion": "Every diagonal subsemigroup of G is a congruence. The target expresses that implication as the DSC conjunct for its existential group.",
+      "definitions": "A semigroup congruence is a multiplicatively compatible equivalence relation. Compatibility is present in the antecedent, and Equivalence R supplies the equivalence properties.",
+      "dependencies": "Mathlib Equivalence R records reflexivity, symmetry and transitivity. Unfolding the pinned upstream IsDSC gives the same quantified implication.",
+      "hypotheses": "Reflexivity and multiplication compatibility are the complete premises on R. Symmetry and transitivity are among the resulting equivalence properties.",
+      "nonvacuity": "The universal relation satisfies both premises for any group. The fixed theorem establishes the entire DSC conjunct for the cited infinite dihedral group.",
+      "quantifiers": "For every R on the one chosen group, reflexivity and multiplication compatibility imply that this R is an equivalence relation.",
+      "scope_and_credit": "Barber and Ruškuc define DSC on p. 1. The pinned TrureTuring declaration establishes it for the group used to settle the question on p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard excludes n = 0, whose power is the identity. At n = 1 the conclusion also requires the witness g to differ from the identity.",
+      "clause": "infinite-order-witness",
+      "conclusion": "All positive powers of g differ from the group identity, which is precisely the assertion that this element has infinite order.",
+      "definitions": "The nth power uses the group multiplication and its natural power operation. The identity denoted by 1 is the unit of the chosen G.",
+      "dependencies": "The group provides the identity and natural powers. The upstream existence theorem uses exactly the same exponent type, guard and inequality.",
+      "hypotheses": "The exponent is an arbitrary positive natural number. Every positive integer in the manuscript corresponds to exactly one such exponent.",
+      "nonvacuity": "Positive exponents exist, beginning at one. The pinned theorem supplies the unit rotation and its inequality for each positive exponent.",
+      "quantifiers": "A single element g of the very same DSC group is chosen before all natural exponents n. The inequality is required for every n with 0 < n.",
+      "scope_and_credit": "Barber and Ruškuc ask the existential question on p. 2. TrureTuring’s affirmative theorem gives the infinite dihedral group and its unit rotation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "99c4e31396a6e05fb269f52f7d93d8763d37ddf302130e8261875bb2d51144c6",
+  "repository": "lean4human/L4H-20261210-053412-82C0-barber-ruskuc-2026-dsc-infinite-order",
+  "reviewer_operation": "site-review-CIJvbMV9vPkqDMIKkNF9Slo86CGrOZJ_xVITTNfi3K4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The paper’s opening paragraphs define a diagonal subsemigroup as a reflexive compatible relation, a congruence as a compatible equivalence relation, and DSC by requiring every diagonal subsemigroup to be a congruence. The paragraph after Theorem 1.1 fixes multiplication as the semigroup signature. The opening paragraph on p. 2 asks whether one DSC group has an infinite-order element. The five anchors cover the group structure, reflexivity, closure under coordinatewise multiplication, the universal congruence implication, and the same-group witness with every positive power unequal to the identity. The frozen proposition and the upstream declaration have the positive existential direction.",
+  "source_digest": "624a98ea1d7cef19b95d98f742e20970eb9e168e1a51a4c132eab434dea16e50",
+  "target_id": "proposition"
+}
